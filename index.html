@@ -32,7 +32,7 @@ body:not(.opened){overflow:hidden}
 
 <!-- ===== УНУТРАШЊОСТ ===== -->
 <style>
-#inside{min-height:100vh;min-height:100svh;display:grid;place-items:center;padding:48px 20px 40px}
+#inside{min-height:100vh;min-height:100svh;display:grid;place-items:center;padding:calc(max(12px,env(safe-area-inset-top)) + 76px) 20px 28px}
 .card{width:min(100%,560px);text-align:center}
 .card>*{opacity:0;transform:translateY(14px);transition:opacity .9s ease,transform .9s ease}
 .shown .card>*{opacity:1;transform:none}
@@ -51,14 +51,14 @@ h1{font-size:clamp(50px,14vw,80px);line-height:1.05;margin:0 0 18px;color:#2f323
 .pin{width:.8em;height:.8em;vertical-align:-.05em;margin-left:.3em;fill:none;stroke:var(--soft);stroke-width:1.6}
 .rsvp{margin:0 0 30px;font-size:clamp(17px,4.4vw,20px)}
 .who{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.who button{color:inherit;background:none;border:0;font:inherit;cursor:pointer;display:flex;flex-direction:column;align-items:center;padding:6px;border-radius:10px;-webkit-tap-highlight-color:transparent}
+.who button{position:relative;color:inherit;background:none;border:0;font:inherit;cursor:pointer;display:flex;flex-direction:column;align-items:center;padding:6px;border-radius:10px;-webkit-tap-highlight-color:transparent}
 .cp{width:.85em;height:.85em;margin-left:.35em;vertical-align:-.08em;fill:none;stroke:var(--soft);stroke-width:1.6}
-.ok{font:italic 400 15px/1 "CG",serif;color:var(--soft);height:18px;margin-top:4px;opacity:0;transition:opacity .3s}
+.ok{position:absolute;left:0;right:0;top:100%;font:italic 400 15px/1 "CG",serif;color:var(--soft);opacity:0;transition:opacity .3s;pointer-events:none}
 .who button.done .ok{opacity:1}
 .who button:focus-visible,.sched a:focus-visible,#again:focus-visible,.bow:focus-visible{outline:2px solid var(--s4);outline-offset:4px}
 .who .script{font-size:clamp(34px,9vw,44px);line-height:1.1;color:#2f3236}
 .who .n{letter-spacing:.05em;font-size:clamp(17px,4.4vw,20px)}
-#again{margin-top:38px;background:none;border:0;font:italic 400 16px/1 "CG",serif;color:var(--soft);padding:14px 18px;cursor:pointer;min-height:44px}
+#again{margin-top:16px;background:none;border:0;font:italic 400 16px/1 "CG",serif;color:var(--soft);padding:14px 18px;cursor:pointer;min-height:44px}
 #again:hover{color:var(--ink)}
 </style>
 <main id="inside" aria-hidden="true">
